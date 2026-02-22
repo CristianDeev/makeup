@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowRoom — Makeup Showcase</title>
+  <meta name="description" content="Catálogo de maquillaje con estilo premium. Descubre productos, filtra y guarda favoritos." />
+  <meta name="theme-color" content="#0b0f19" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true"></div>
+        <div class="brand__text">
+          <span class="brand__name">GlowRoom</span>
+          <span class="brand__tag">Makeup Showcase</span>
+        </div>
+      </div>
+
+      <nav class="topnav" aria-label="Navegación principal">
+        <a href="#productos">Productos</a>
+        <a href="#favoritos" class="pill" id="openFavsBtn">Favoritos <span class="badge" id="favCount">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1>Tu vitrina de maquillaje, con estilo premium.</h1>
+          <p>
+            Explora productos top, filtra por categoría, y guarda tus favoritos.
+            Diseño limpio, rápido y perfecto para móvil.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#productos">Ver catálogo</a>
+            <button class="btn btn--ghost" id="shuffleBtn" type="button">Sorpréndeme</button>
+          </div>
+
+          <div class="hero__chips" aria-label="Beneficios">
+            
+          </div>
+        </div>
+
+        <div class="hero__card" aria-label="Tarjeta destacada">
+          <div class="hero__cardTop">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <div class="hero__cardBody">
+            <div class="mock">
+              <div class="mock__img" aria-hidden="true"></div>
+              <div class="mock__lines" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="mock__cta" aria-hidden="true">
+                <span></span><span></span>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="productos">
+      <div class="wrap">
+        <div class="catalog__head">
+          <h2>Catálogo</h2>
+
+          <div class="controls" role="group" aria-label="Controles de búsqueda y filtros">
+            <div class="search">
+              <input id="searchInput" type="search" placeholder="Buscar (labial, base, rubor...)" autocomplete="off" />
+              <button class="iconBtn" id="clearSearchBtn" type="button" aria-label="Limpiar búsqueda">✕</button>
+            </div>
+
+            <div class="filters">
+              <button class="filterBtn is-active" data-filter="all" type="button">Todo</button>
+              <button class="filterBtn" data-filter="labios" type="button">Labios</button>
+              <button class="filterBtn" data-filter="rostro" type="button">Rostro</button>
+              <button class="filterBtn" data-filter="ojos" type="button">Ojos</button>
+              <button class="filterBtn" data-filter="skincare" type="button">Skincare</button>
+            </div>
+
+            <div class="sort">
+              <select id="sortSelect" aria-label="Ordenar productos">
+                <option value="featured">Destacados</option>
+                <option value="price_asc">Precio: menor a mayor</option>
+                <option value="price_desc">Precio: mayor a menor</option>
+                <option value="rating_desc">Mejor calificados</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid" id="productGrid" aria-live="polite"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          <h3>No encontramos resultados</h3>
+          <p>Prueba con otra palabra o cambia la categoría.</p>
+          <button class="btn btn--ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="favoritos">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Favoritos</h2>
+          <p>Lo que guardes queda en tu navegador (localStorage).</p>
+        </div>
+
+        <div class="favs" id="favGrid"></div>
+
+        <div class="empty" id="favEmpty" hidden>
+          <h3>Aún no tienes favoritos</h3>
+          <p>Toca el corazón de un producto y aparecerá aquí.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>© <span id="year"></span> GlowRoom. Solo catálogo (sin compras).</p>
+        <div class="footer__links">
+          <button class="linkBtn" id="toTopBtn" type="button">Volver arriba ↑</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <dialog class="modal" id="productModal" aria-label="Detalle del producto">
+    <div class="modal__inner">
+      <button class="modal__close" id="closeModalBtn" type="button" aria-label="Cerrar">✕</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

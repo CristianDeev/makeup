@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LUMIÈRE — Maquillaje de Autor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF6F1;
+    --bone: #F0E8DC;
+    --rose: #C4796A;
+    --rose-light: #E8B4A8;
+    --rose-dark: #8B4A3E;
+    --mahogany: #4A2020;
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --charcoal: #1A1210;
+    --text: #2C1810;
+    --text-muted: #7A5C54;
+    --white: #FFFFFF;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), background 0.3s;
+    mix-blend-mode: multiply;
+  }
+  .cursor.expand { width: 48px; height: 48px; background: var(--rose-light); }
+  @media (hover: none) { .cursor { display: none; } body { cursor: auto; } }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2rem;
+    background: rgba(250, 246, 241, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(196, 121, 106, 0.12);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--mahogany);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--rose); font-style: italic; }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none;
+    position: relative; padding-bottom: 2px;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: var(--rose);
+    transition: width 0.35s var(--ease-out);
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-bag {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text); background: none; border: 1px solid var(--rose);
+    padding: 0.55rem 1.2rem; cursor: none;
+    transition: background 0.3s, color 0.3s;
+  }
+  .nav-bag:hover { background: var(--rose); color: var(--white); }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    nav { padding: 1rem 1.2rem; }
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(196, 121, 106, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-text {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 2rem 4rem 4rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s var(--ease-out) forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--mahogany);
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.35s var(--ease-out) forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--rose); }
+  .hero-sub {
+    font-size: 0.75rem; letter-spacing: 0.05em; line-height: 1.8;
+    color: var(--text-muted); max-width: 340px;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.5s var(--ease-out) forwards;
+  }
+  .hero-cta {
+    display: flex; align-items: center; gap: 1.5rem;
+    opacity: 0; animation: fadeUp 0.9s 0.65s var(--ease-out) forwards;
+  }
+  .btn-primary {
+    background: var(--mahogany); color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 1rem 2.2rem; border: none; cursor: none;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--rose-dark);
+    transform: translateX(-100%);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .hero-link {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-link::after { content: '→'; transition: transform 0.3s; }
+  .hero-link:hover::after { transform: translateX(4px); }
+
+  .hero-visual {
+    position: relative; overflow: hidden;
+    opacity: 0; animation: fadeIn 1.2s 0.3s var(--ease-out) forwards;
+  }
+  .hero-img-wrap {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* Abstract makeup composition */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .orb1 {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle at 40% 40%, #E8B4A8, #C4796A 50%, #8B4A3E);
+    top: 50%; left: 50%; transform: translate(-45%, -50%);
+    animation: float1 8s ease-in-out infinite;
+  }
+  .orb2 {
+    width: 280px; height: 280px;
+    background: radial-gradient(circle at 60% 30%, #E8D5B0, #C9A96E);
+    top: 30%; left: 60%; transform: translate(-50%, -50%);
+    animation: float2 6s ease-in-out infinite;
+  }
+  .orb3 {
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, #FAF6F1, #F0E8DC);
+    top: 65%; left: 35%; transform: translate(-50%, -50%);
+    animation: float3 10s ease-in-out infinite;
+    box-shadow: 0 0 60px rgba(196, 121, 106, 0.3);
+  }
+  .hero-badge {
+    position: absolute; bottom: 2rem; left: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem; font-style: italic; letter-spacing: 0.05em;
+    color: var(--cream); z-index: 10;
+    background: rgba(74, 32, 32, 0.7);
+    padding: 0.7rem 1.2rem;
+    backdrop-filter: blur(8px);
+    opacity: 0; animation: fadeUp 0.8s 1s var(--ease-out) forwards;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 50vw;
+      min-height: auto;
+    }
+    .hero-text { padding: 3rem 1.5rem 2rem; }
+    .hero-visual { min-height: 50vw; }
+    .orb1 { width: 60vw; height: 60vw; }
+    .orb2 { width: 40vw; height: 40vw; }
+    .orb3 { width: 25vw; height: 25vw; }
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--mahogany); padding: 0.8rem 0; overflow: hidden;
+  }
+  .ticker-track {
+    display: flex; white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+  .ticker-item {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); padding: 0 3rem;
+    flex-shrink: 0;
+  }
+  .ticker-item::before { content: '✦'; margin-right: 3rem; }
+
+  /* SECTION HEADER */
+  .section-header {
+    text-align: center;
+    padding: 5rem 1.5rem 3rem;
+  }
+  .section-eyebrow {
+    font-size: 0.6rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--mahogany);
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .section-line {
+    width: 40px; height: 1px;
+    background: var(--gold); margin: 1.5rem auto 0;
+  }
+
+  /* CATEGORIES */
+  .categories {
+    display: flex; justify-content: center; gap: 0.5rem;
+    padding: 0 1.5rem 2rem; flex-wrap: wrap;
+  }
+  .cat-btn {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.6rem 1.4rem; border: 1px solid currentColor;
+    background: none; cursor: none; transition: all 0.3s;
+    color: var(--text-muted);
+  }
+  .cat-btn.active, .cat-btn:hover {
+    background: var(--rose); color: var(--white); border-color: var(--rose);
+  }
+  @media (hover: none) { .cat-btn { cursor: pointer; } }
+
+  /* PRODUCTS GRID */
+  .products {
+    padding: 0 clamp(1rem, 4vw, 4rem) 5rem;
+    max-width: 1400px; margin: 0 auto;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 2px;
+  }
+
+  /* PRODUCT CARD */
+  .product-card {
+    background: var(--white);
+    position: relative; overflow: hidden;
+    cursor: none;
+    transform: translateY(0);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.7s var(--ease-out) forwards;
+  }
+  .product-card:nth-child(1) { animation-delay: 0.05s; }
+  .product-card:nth-child(2) { animation-delay: 0.12s; }
+  .product-card:nth-child(3) { animation-delay: 0.19s; }
+  .product-card:nth-child(4) { animation-delay: 0.26s; }
+  .product-card:nth-child(5) { animation-delay: 0.33s; }
+  .product-card:nth-child(6) { animation-delay: 0.4s; }
+  .product-card:nth-child(7) { animation-delay: 0.47s; }
+  .product-card:nth-child(8) { animation-delay: 0.54s; }
+  .product-card:nth-child(9) { animation-delay: 0.61s; }
+  .product-card:nth-child(10) { animation-delay: 0.68s; }
+  .product-card:nth-child(11) { animation-delay: 0.75s; }
+  .product-card:nth-child(12) { animation-delay: 0.82s; }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(74, 32, 32, 0.12);
+    z-index: 2;
+  }
+
+  .product-visual {
+    aspect-ratio: 4/5; position: relative; overflow: hidden;
+  }
+  .product-canvas {
+    width: 100%; height: 100%;
+    display: block;
+  }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: rgba(74, 32, 32, 0.0);
+    transition: background 0.4s;
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem;
+  }
+  .product-card:hover .product-overlay { background: rgba(74, 32, 32, 0.55); }
+  .overlay-btn {
+    font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.7rem 1.3rem; border: 1px solid var(--cream);
+    color: var(--cream); background: transparent;
+    cursor: none; cursor: pointer;
+    transform: translateY(12px); opacity: 0;
+    transition: all 0.35s var(--ease-out);
+  }
+  .product-card:hover .overlay-btn {
+    transform: translateY(0); opacity: 1;
+  }
+  .product-card:hover .overlay-btn:nth-child(2) { transition-delay: 0.07s; }
+  .overlay-btn:hover { background: var(--rose); border-color: var(--rose); }
+  @media (hover: none) { .overlay-btn { cursor: pointer; } }
+
+  .product-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.35rem 0.8rem; z-index: 5;
+  }
+  .badge-new { background: var(--mahogany); color: var(--gold); }
+  .badge-sale { background: var(--rose); color: var(--white); }
+  .badge-hot { background: var(--gold); color: var(--mahogany); }
+
+  .product-swatches {
+    position: absolute; bottom: 1rem; right: 1rem;
+    display: flex; gap: 4px; z-index: 5;
+  }
+  .swatch {
+    width: 14px; height: 14px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.7);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .swatch:hover, .swatch.active { transform: scale(1.3); border-color: white; }
+
+  .product-info {
+    padding: 1.2rem;
+    border-top: 1px solid var(--bone);
+  }
+  .product-brand {
+    font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 0.4rem;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 400; line-height: 1.2;
+    color: var(--mahogany); margin-bottom: 0.5rem;
+  }
+  .product-desc {
+    font-size: 0.68rem; letter-spacing: 0.03em; line-height: 1.6;
+    color: var(--text-muted); margin-bottom: 1rem;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 300;
+    color: var(--mahogany);
+  }
+  .price-old {
+    font-size: 0.8rem; color: var(--text-muted);
+    text-decoration: line-through; margin-right: 0.5rem;
+  }
+  .product-stars {
+    display: flex; align-items: center; gap: 2px;
+  }
+  .star { color: var(--gold); font-size: 0.7rem; }
+  .rating-count { font-size: 0.6rem; color: var(--text-muted); margin-left: 4px; }
+
+  .add-btn {
+    background: none; border: 1px solid var(--mahogany);
+    width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+    cursor: none; cursor: pointer;
+    transition: all 0.3s; font-size: 1.1rem; color: var(--mahogany);
+    flex-shrink: 0;
+  }
+  .add-btn:hover { background: var(--mahogany); color: var(--cream); }
+  .add-btn.added { background: var(--rose); border-color: var(--rose); color: white; }
+
+  /* FEATURED STRIP */
+  .featured-strip {
+    background: var(--mahogany);
+    display: grid; grid-template-columns: 1fr 1fr;
+    margin: 2rem 0;
+    overflow: hidden;
+  }
+  .strip-content {
+    padding: 5rem clamp(2rem, 6vw, 5rem);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .strip-eyebrow {
+    font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .strip-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300; line-height: 1.1;
+    color: var(--cream); margin-bottom: 1.5rem;
+  }
+  .strip-title em { color: var(--rose-light); font-style: italic; }
+  .strip-desc {
+    font-size: 0.72rem; line-height: 1.8; letter-spacing: 0.03em;
+    color: rgba(250,246,241,0.6); margin-bottom: 2.5rem;
+    max-width: 360px;
+  }
+  .btn-gold {
+    align-self: flex-start;
+    font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 0.9rem 2rem; border: 1px solid var(--gold);
+    color: var(--gold); background: none; cursor: pointer; cursor: none;
+    transition: all 0.3s;
+  }
+  .btn-gold:hover { background: var(--gold); color: var(--mahogany); }
+  .strip-visual {
+    position: relative; overflow: hidden; min-height: 400px;
+  }
+  .strip-canvas { width: 100%; height: 100%; display: block; }
+  @media (max-width: 700px) {
+    .featured-strip { grid-template-columns: 1fr; }
+    .strip-visual { min-height: 280px; }
+    .strip-content { padding: 3rem 1.5rem; }
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 4rem clamp(1rem, 4vw, 4rem);
+    max-width: 1400px; margin: 0 auto;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .testimonial-card {
+    background: var(--white);
+    padding: 2rem; border-left: 2px solid var(--rose);
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; line-height: 1.6;
+    color: var(--text); margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .author-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; color: var(--cream); font-weight: 600;
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mahogany); display: block; margin-bottom: 2px;
+  }
+  .author-title { font-size: 0.62rem; color: var(--text-muted); }
+  .testimonial-stars { margin-bottom: 1rem; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--bone);
+    padding: 5rem clamp(1.5rem, 6vw, 6rem);
+    text-align: center;
+  }
+  .newsletter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300; color: var(--mahogany); margin-bottom: 0.8rem;
+  }
+  .newsletter-sub {
+    font-size: 0.72rem; letter-spacing: 0.05em; color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+  .newsletter-form {
+    display: flex; max-width: 440px; margin: 0 auto;
+    border: 1px solid rgba(196, 121, 106, 0.3);
+    background: var(--white);
+  }
+  .newsletter-input {
+    flex: 1; padding: 1rem 1.2rem;
+    border: none; outline: none; background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem; color: var(--text);
+  }
+  .newsletter-input::placeholder { color: var(--text-muted); }
+  .newsletter-submit {
+    background: var(--mahogany); color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1rem 1.5rem; border: none; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .newsletter-submit:hover { background: var(--rose-dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal); color: rgba(250,246,241,0.5);
+    padding: 3rem clamp(1.5rem, 4vw, 4rem) 2rem;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: end; gap: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .footer-tagline { font-size: 0.62rem; letter-spacing: 0.15em; }
+  .footer-copy { font-size: 0.58rem; letter-spacing: 0.1em; text-align: right; }
+  @media (max-width: 500px) {
+    footer { grid-template-columns: 1fr; }
+    .footer-copy { text-align: left; }
+  }
+
+  /* CART TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--mahogany); color: var(--cream);
+    padding: 1rem 2rem; z-index: 1000;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    transition: transform 0.4s var(--ease-out);
+    display: flex; align-items: center; gap: 0.8rem;
+    white-space: nowrap;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast-icon { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes float1 {
+    0%, 100% { transform: translate(-45%, -50%) scale(1); }
+    50% { transform: translate(-45%, -53%) scale(1.03); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, -44%); }
+  }
+  @keyframes float3 {
+    0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+    50% { transform: translate(-50%, -56%) rotate(8deg); }
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">LUM<span>IÈRE</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Colecciones</a></li>
+    <li><a href="#">Novedades</a></li>
+    <li><a href="#">Rituales</a></li>
+    <li><a href="#">Nosotras</a></li>
+  </ul>
+  <button class="nav-bag" onclick="showToast('Bolsa vacía')">Bolsa (0)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Colección Primavera 2025</p>
+    <h1 class="hero-title">El arte<br>de <em>brillar</em><br>sin esfuerzo</h1>
+    <p class="hero-sub">Maquillaje de autor diseñado para resaltar tu unicidad. Formulaciones premium con ingredientes de lujo que cuidan tu piel mientras realzan tu belleza.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollToProducts()"><span>Explorar Colección</span></button>
+      <a class="hero-link" href="#">Ver Lookbook</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <div class="hero-orb orb1"></div>
+      <div class="hero-orb orb2"></div>
+      <div class="hero-orb orb3"></div>
+    </div>
+    <div class="hero-badge">Nuevas fórmulas con oro líquido ✦</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- PRODUCTS SECTION -->
+<div id="products-section">
+  <div class="section-header">
+    <span class="section-eyebrow">Nuestros Productos</span>
+    <h2 class="section-title">Rituales de <em>belleza</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" data-filter="all">Todos</button>
+    <button class="cat-btn" data-filter="labios">Labios</button>
+    <button class="cat-btn" data-filter="ojos">Ojos</button>
+    <button class="cat-btn" data-filter="rostro">Rostro</button>
+    <button class="cat-btn" data-filter="piel">Cuidado</button>
+  </div>
+
+  <div class="products">
+    <div class="grid" id="productsGrid"></div>
+  </div>
+</div>
+
+<!-- FEATURED STRIP -->
+<div class="featured-strip">
+  <div class="strip-content">
+    <p class="strip-eyebrow">✦ Ritual Exclusivo</p>
+    <h2 class="strip-title">Sérum de<br><em>oro líquido</em><br>24K</h2>
+    <p class="strip-desc">Nuestra fórmula más revolucionaria. Partículas de oro puro que iluminan desde adentro, fusionadas con ácido hialurónico y extracto de rosa damascena.</p>
+    <button class="btn-gold">Descubrir → </button>
+  </div>
+  <div class="strip-visual">
+    <canvas class="strip-canvas" id="stripCanvas"></canvas>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+  <div class="section-header" style="padding-top:1rem">
+    <span class="section-eyebrow">Comunidad</span>
+    <h2 class="section-title">Lo que dicen<br><em>ellas</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="testimonials-grid" id="testimonialsGrid"></div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2 class="newsletter-title">Únete al círculo<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--rose)">LUMIÈRE</em></h2>
+  <p class="newsletter-sub">Acceso anticipado a lanzamientos, rituales exclusivos y un 10% de bienvenida</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="tu@email.com">
+    <button class="newsletter-submit">Suscribirse</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">LUMIÈRE</div>
+    <div class="footer-tagline">Maquillaje de autor · Desde 2018</div>
+  </div>
+  <div class="footer-copy">© 2025 LUMIÈRE<br>Todos los derechos reservados</div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✦</span>
+  <span id="toastMsg">Producto agregado</span>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────
+const products = [
+  {
+    id: 1, category: 'labios', brand: 'LUMIÈRE Rouge',
+    name: 'Velvet Lip Elixir', badge: 'new',
+    desc: 'Labios aterciopelados con hidratación de 12 horas. Acabado couture.',
+    price: 38, rating: 5, reviews: 124,
+    swatches: ['#8B2635','#C4796A','#E8B4A8','#5A1A2A'],
+    palette: ['#8B2635','#FAF6F1','#1A1210'],
+  },
+  {
+    id: 2, category: 'ojos', brand: 'LUMIÈRE Regard',
+    name: 'Obsidian Mascara Vol.', badge: null,
+    desc: 'Volumen extremo, curvatura perfecta. Fibras de seda negra japonesa.',
+    price: 42, rating: 4.5, reviews: 89,
+    swatches: ['#1A1210','#2C2C2C'],
+    palette: ['#1A1210','#C4796A','#FAF6F1'],
+  },
+  {
+    id: 3, category: 'rostro', brand: 'LUMIÈRE Teint',
+    name: 'Satin Foundation SPF30', badge: 'hot',
+    desc: 'Segunda piel translúcida. Cobertura buildable. 40 tonalidades.',
+    price: 65, oldPrice: 85, rating: 5, reviews: 312,
+    swatches: ['#F5DCC0','#E8C9A0','#C4956A','#8B6040','#5C3D20'],
+    palette: ['#E8C9A0','#C4956A','#FAF6F1'],
+  },
+  {
+    id: 4, category: 'ojos', brand: 'LUMIÈRE Regard',
+    name: 'Palette L\'Automne', badge: 'sale',
+    desc: '12 sombras ultra-pigmentadas. Tonos cálidos que duran 18 horas.',
+    price: 55, oldPrice: 75, rating: 4.5, reviews: 67,
+    swatches: ['#8B4A3E','#C9A96E','#2C1810','#E8B4A8'],
+    palette: ['#C9A96E','#8B4A3E','#2C1810'],
+  },
+  {
+    id: 5, category: 'piel', brand: 'LUMIÈRE Soin',
+    name: 'Rose Quartz Serum', badge: 'new',
+    desc: 'Cuarzo rosa en polvo + vitamina C. Luminosidad desde la primera aplicación.',
+    price: 89, rating: 5, reviews: 201,
+    swatches: ['#E8B4A8','#F5E0D8'],
+    palette: ['#E8B4A8','#FAF6F1','#C4796A'],
+  },
+  {
+    id: 6, category: 'labios', brand: 'LUMIÈRE Rouge',
+    name: 'Gloss Cristal Luxe', badge: null,
+    desc: 'Gloss espejado con relleno de labios instantáneo. Efecto plumping.',
+    price: 32, rating: 4, reviews: 45,
+    swatches: ['#FF9999','#FFB3B3','#CC6666','#FF6699'],
+    palette: ['#FFB3B3','#FAF6F1','#8B2635'],
+  },
+  {
+    id: 7, category: 'rostro', brand: 'LUMIÈRE Teint',
+    name: 'Bronze Doré Poudre', badge: 'hot',
+    desc: 'Bronceador en polvo prensado con destellos dorados de macadamia.',
+    price: 48, rating: 5, reviews: 178,
+    swatches: ['#C9A96E','#8B6040','#D4A96A'],
+    palette: ['#C9A96E','#8B6040','#2C1810'],
+  },
+  {
+    id: 8, category: 'piel', brand: 'LUMIÈRE Soin',
+    name: 'Velvet Hydra Crème', badge: null,
+    desc: 'Crema facial triple acción. Hidrata, ilumina y rellena en 72h.',
+    price: 72, rating: 4.5, reviews: 93,
+    swatches: ['#FAF6F1','#F0E8DC'],
+    palette: ['#FAF6F1','#E8B4A8','#C4796A'],
+  },
+  {
+    id: 9, category: 'ojos', brand: 'LUMIÈRE Regard',
+    name: 'Liner Noir Absolu', badge: null,
+    desc: 'Delineador de punta ultra-fina. Resistente al agua, al sudor y al tiempo.',
+    price: 28, rating: 5, reviews: 254,
+    swatches: ['#1A1210','#2C4A6E'],
+    palette: ['#1A1210','#FAF6F1','#C4796A'],
+  },
+  {
+    id: 10, category: 'labios', brand: 'LUMIÈRE Rouge',
+    name: 'Tinte Aqua Lips', badge: 'new',
+    desc: 'Tinte coreano con fórmula acuosa. Color que dura todo el día sin resecar.',
+    price: 25, rating: 4.5, reviews: 67,
+    swatches: ['#C4796A','#8B2635','#E8B4A8','#CC4444'],
+    palette: ['#C4796A','#FAF6F1','#8B2635'],
+  },
+  {
+    id: 11, category: 'rostro', brand: 'LUMIÈRE Teint',
+    name: 'Iluminador Celestial', badge: 'sale',
+    desc: 'Iluminador prensado con partículas de mica natural. 3 tonos luminosos.',
+    price: 44, oldPrice: 58, rating: 5, reviews: 139,
+    swatches: ['#F5E0A0','#E8C9A0','#FFD9B3'],
+    palette: ['#F5E0A0','#C9A96E','#FAF6F1'],
+  },
+  {
+    id: 12, category: 'piel', brand: 'LUMIÈRE Soin',
+    name: 'Aceite Precioso Rosehip', badge: null,
+    desc: 'Aceite de rosa mosqueta puro 100% orgánico. Regenera y unifica el tono.',
+    price: 58, rating: 5, reviews: 187,
+    swatches: ['#E8B4A8','#C4796A'],
+    palette: ['#E8B4A8','#C4796A','#FAF6F1'],
+  },
+];
+
+const testimonials = [
+  {
+    text: '"El Velvet Lip Elixir es lo más cercano a la perfección que he encontrado. Mis labios se sienten como seda todo el día."',
+    name: 'Valentina R.', title: 'Maquilladora Profesional', initials: 'VR', color: '#C4796A',
+    stars: 5,
+  },
+  {
+    text: '"La Satin Foundation cambió completamente mi rutina. Por fin un producto que se ve natural y dura toda la jornada."',
+    name: 'Isabella M.', title: 'Clienta desde 2022', initials: 'IM', color: '#8B4A3E',
+    stars: 5,
+  },
+  {
+    text: '"El serum de cuarzo rosa es magia pura. En dos semanas mi piel tiene una luminosidad que nunca había visto."',
+    name: 'Catalina P.', title: 'Skincare Enthusiast', initials: 'CP', color: '#C9A96E',
+    stars: 5,
+  },
+];
+
+// ─── CURSOR ──────────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+let cx = -100, cy = -100, tx = -100, ty = -100;
+document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+document.addEventListener('mouseenter', () => cursor.style.opacity = 1);
+document.addEventListener('mouseleave', () => cursor.style.opacity = 0);
+document.addEventListener('mouseover', e => {
+  if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.closest('.product-card'))
+    cursor.classList.add('expand');
+  else cursor.classList.remove('expand');
+});
+
+function animateCursor() {
+  cx += (tx - cx) * 0.18;
+  cy += (ty - cy) * 0.18;
+  cursor.style.left = cx + 'px';
+  cursor.style.top = cy + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// ─── TICKER ──────────────────────────────────────────────────────────
+const tickerItems = ['Envío gratis +$100','Formulaciones veganas','Libre de crueldad animal','Certificado por dermatólogos','Devolución 30 días','Empaque reciclable'];
+const track = document.getElementById('tickerTrack');
+[...tickerItems,...tickerItems].forEach(t => {
+  const el = document.createElement('span');
+  el.className = 'ticker-item';
+  el.textContent = t;
+  track.appendChild(el);
+});
+
+// ─── PRODUCT CARDS ────────────────────────────────────────────────────
+function drawProductVisual(canvas, palette) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || canvas.width;
+  const H = canvas.offsetHeight || canvas.height;
+  canvas.width = W;
+  canvas.height = H;
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, palette[2]);
+  bg.addColorStop(1, palette[1]);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Circles
+  for (let i = 0; i < 4; i++) {
+    const x = W * (0.2 + Math.random() * 0.6);
+    const y = H * (0.2 + Math.random() * 0.6);
+    const r = W * (0.15 + Math.random() * 0.25);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, palette[0] + 'AA');
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Center decoration
+  const cx = W / 2, cy = H / 2;
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, cy, W * 0.22, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, W * 0.32, 0, Math.PI * 2); ctx.stroke();
+
+  // Center orb
+  const og = ctx.createRadialGradient(cx - W*0.05, cy - H*0.08, 0, cx, cy, W*0.18);
+  og.addColorStop(0, palette[0] + 'EE');
+  og.addColorStop(1, palette[1] + '66');
+  ctx.fillStyle = og;
+  ctx.beginPath(); ctx.arc(cx, cy, W * 0.18, 0, Math.PI * 2); ctx.fill();
+
+  // Sparkles
+  for (let i = 0; i < 6; i++) {
+    const sx = W * (0.1 + Math.random() * 0.8);
+    const sy = H * (0.1 + Math.random() * 0.8);
+    const sz = 1 + Math.random() * 2;
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    ctx.fillRect(sx, sy, sz, sz);
+  }
+}
+
+function renderStars(rating) {
+  return Array.from({length: 5}, (_, i) => {
+    const filled = i < Math.floor(rating);
+    const half = !filled && i < rating;
+    return `<span class="star">${filled ? '★' : half ? '⭒' : '☆'}</span>`;
+  }).join('');
+}
+
+let bagCount = 0;
+const bagBtn = document.querySelector('.nav-bag');
+
+function addToBag(productName) {
+  bagCount++;
+  bagBtn.textContent = `Bolsa (${bagCount})`;
+  showToast(`${productName} agregado`);
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+let currentFilter = 'all';
+let activeSwatches = {};
+
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+  grid.innerHTML = '';
+  filtered.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.style.animationDelay = (idx * 0.07) + 's';
+    card.dataset.id = p.id;
+
+    const swatchesHtml = p.swatches.map((s, i) =>
+      `<div class="swatch${i === 0 ? ' active' : ''}" style="background:${s}" data-color="${s}" data-pid="${p.id}"></div>`
+    ).join('');
+
+    const badgeHtml = p.badge
+      ? `<div class="product-badge badge-${p.badge}">${
+          p.badge === 'new' ? 'Nuevo' : p.badge === 'sale' ? 'Oferta' : 'Favorito'
+        }</div>` : '';
+
+    const priceHtml = p.oldPrice
+      ? `<span class="price-old">$${p.oldPrice}</span><span>$${p.price}</span>`
+      : `$${p.price}`;
+
+    card.innerHTML = `
+      <div class="product-visual">
+        <canvas class="product-canvas" id="canvas-${p.id}"></canvas>
+        ${badgeHtml}
+        <div class="product-overlay">
+          <button class="overlay-btn" onclick="addToBag('${p.name}')">Agregar</button>
+          <button class="overlay-btn" onclick="showToast('Vista rápida de ${p.name}')">Detalles</button>
+        </div>
+        <div class="product-swatches">${swatchesHtml}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-stars">
+              ${renderStars(p.rating)}
+              <span class="rating-count">(${p.reviews})</span>
+            </div>
+            <div class="product-price">${priceHtml}</div>
+          </div>
+          <button class="add-btn" onclick="handleAddBtn(this, '${p.name}')">+</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+
+    // Draw canvas after append
+    requestAnimationFrame(() => {
+      const canvas = document.getElementById(`canvas-${p.id}`);
+      if (canvas) {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        drawProductVisual(canvas, p.palette);
+      }
+    });
+  });
+
+  // Swatch click
+  grid.querySelectorAll('.swatch').forEach(sw => {
+    sw.addEventListener('click', e => {
+      e.stopPropagation();
+      const pid = sw.dataset.pid;
+      grid.querySelectorAll(`.swatch[data-pid="${pid}"]`).forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      const product = products.find(p => p.id == pid);
+      const newPalette = [sw.dataset.color, product.palette[1], product.palette[2]];
+      const canvas = document.getElementById(`canvas-${pid}`);
+      if (canvas) drawProductVisual(canvas, newPalette);
+    });
+  });
+}
+
+function handleAddBtn(btn, name) {
+  btn.textContent = '✓';
+  btn.classList.add('added');
+  addToBag(name);
+  setTimeout(() => { btn.textContent = '+'; btn.classList.remove('added'); }, 2000);
+}
+
+// Category filter
+document.querySelectorAll('.cat-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderProducts(currentFilter);
+  });
+});
+
+renderProducts('all');
+
+// ─── TESTIMONIALS ─────────────────────────────────────────────────────
+const tGrid = document.getElementById('testimonialsGrid');
+testimonials.forEach(t => {
+  const card = document.createElement('div');
+  card.className = 'testimonial-card';
+  card.innerHTML = `
+    <div class="testimonial-stars">${renderStars(t.stars)}</div>
+    <div class="testimonial-text">${t.text}</div>
+    <div class="testimonial-author">
+      <div class="author-avatar" style="background:${t.color}">${t.initials}</div>
+      <div>
+        <span class="author-name">${t.name}</span>
+        <span class="author-title">${t.title}</span>
+      </div>
+    </div>
+  `;
+  tGrid.appendChild(card);
+});
+
+// ─── STRIP CANVAS ─────────────────────────────────────────────────────
+function drawStrip() {
+  const canvas = document.getElementById('stripCanvas');
+  if (!canvas) return;
+  const W = canvas.offsetWidth; const H = canvas.offsetHeight;
+  if (!W || !H) return;
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#2C1810');
+  bg.addColorStop(1, '#4A2020');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Gold circles
+  const positions = [[0.5, 0.4], [0.3, 0.7], [0.75, 0.65], [0.6, 0.2]];
+  positions.forEach(([px, py]) => {
+    const g = ctx.createRadialGradient(W*px, H*py, 0, W*px, H*py, W*0.3);
+    g.addColorStop(0, '#C9A96E55');
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(W*px, H*py, W*0.3, 0, Math.PI*2); ctx.fill();
+  });
+
+  // Main orb - gold
+  const cx = W * 0.5, cy = H * 0.45;
+  const og = ctx.createRadialGradient(cx - W*0.05, cy - H*0.1, 0, cx, cy, W*0.22);
+  og.addColorStop(0, '#F5E0A0');
+  og.addColorStop(0.5, '#C9A96E');
+  og.addColorStop(1, '#8B6040AA');
+  ctx.fillStyle = og;
+  ctx.beginPath(); ctx.arc(cx, cy, W*0.22, 0, Math.PI*2); ctx.fill();
+
+  ctx.strokeStyle = 'rgba(201,169,110,0.25)';
+  ctx.lineWidth = 1;
+  [0.35, 0.45, 0.55].forEach(r => {
+    ctx.beginPath(); ctx.arc(cx, cy, W*r, 0, Math.PI*2); ctx.stroke();
+  });
+
+  // Sparkles
+  for (let i = 0; i < 20; i++) {
+    const sx = Math.random() * W, sy = Math.random() * H;
+    const ss = Math.random() * 2;
+    ctx.fillStyle = `rgba(201,169,110,${Math.random() * 0.5 + 0.2})`;
+    ctx.fillRect(sx, sy, ss, ss);
+  }
+
+  // Text overlay
+  ctx.font = `300 ${W * 0.06}px "Cormorant Garamond", serif`;
+  ctx.fillStyle = 'rgba(245,224,160,0.2)';
+  ctx.textAlign = 'center';
+  ctx.fillText('24K', cx, cy + W * 0.03);
+}
+
+window.addEventListener('load', () => setTimeout(drawStrip, 200));
+window.addEventListener('resize', drawStrip);
+
+// ─── SCROLL TO PRODUCTS ──────────────────────────────────────────────
+function scrollToProducts() {
+  document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ─── INTERSECTION OBSERVER (performance) ─────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.animationPlayState = 'running';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.product-card').forEach(el => {
+  el.style.animationPlayState = 'paused';
+  observer.observe(el);
+});
+
+// Redraw canvases on resize
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    products.forEach(p => {
+      const canvas = document.getElementById(`canvas-${p.id}`);
+      if (canvas) {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        drawProductVisual(canvas, p.palette);
+      }
+    });
+  }, 300);
+});
+</script>
+</body>
+</html>

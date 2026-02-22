@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAKI — Editorial Makeup</title>
+  <meta name="description" content="Showcase editorial de maquillaje. Navega por categorías, busca y mira detalles rápido." />
+  <meta name="theme-color" content="#0a0b10" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="wrap header__inner">
+      <div class="logo">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <div class="logo__text">
+          <span class="logo__name">MAKI</span>
+          <span class="logo__sub">Editorial Makeup</span>
+        </div>
+      </div>
+
+      <div class="header__actions">
+        <div class="search">
+          <input id="q" type="search" placeholder="Buscar producto, tono, categoría..." autocomplete="off" />
+          <button id="clearQ" class="icon" type="button" aria-label="Limpiar">✕</button>
+        </div>
+
+        <button id="openDrawer" class="btn" type="button" aria-label="Abrir menú">
+          Menú
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav class="tabs" aria-label="Categorías">
+        <button class="tab is-active" data-tab="todo" type="button">Todo</button>
+        <button class="tab" data-tab="labios" type="button">Labios</button>
+        <button class="tab" data-tab="rostro" type="button">Rostro</button>
+        <button class="tab" data-tab="ojos" type="button">Ojos</button>
+        <button class="tab" data-tab="skincare" type="button">Skincare</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="wrap hero">
+      <div class="hero__left">
+        <p class="eyebrow">Curated drops • Semana 8</p>
+        <h1>Maquillaje con vibe editorial. Minimal y elegante.</h1>
+        <p class="lead">
+          Explora por categorías, desliza carruseles y mira el detalle sin abrir otra página.
+        </p>
+
+        <div class="hero__cta">
+          <button id="randomPick" class="btn btn--primary" type="button">Elegir 1 al azar</button>
+          <a class="btn btn--ghost" href="#catalogo">Ir al catálogo</a>
+        </div>
+
+        <div class="stats" aria-label="Datos rápidos">
+          <div class="stat">
+            <span class="stat__big" id="countAll">0</span>
+            <span class="stat__small">Productos</span>
+          </div>
+          <div class="stat">
+            <span class="stat__big">⚡</span>
+            <span class="stat__small">Carga ligera</span>
+          </div>
+          <div class="stat">
+            <span class="stat__big">📱</span>
+            <span class="stat__small">Móvil top</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__right" aria-label="Tarjeta portada">
+        <div class="cover">
+          <div class="cover__top">
+            <span class="pill">NUEVO</span>
+            <span class="pill pill--soft">2026</span>
+          </div>
+          <div class="cover__img" aria-hidden="true"></div>
+          <div class="cover__bottom">
+            <div>
+              <div class="cover__title">Glow Edition</div>
+              <div class="cover__desc">Selección de tonos premium con un look limpio.</div>
+            </div>
+            <button id="scrollToCatalog" class="btn btn--tiny" type="button">Ver</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="catalogo">
+      <div class="section__head">
+        <h2>Catálogo por carruseles</h2>
+        <p>Desliza horizontalmente por categoría (estilo magazine).</p>
+      </div>
+
+      <div id="rows"></div>
+
+      <div class="empty" id="empty" hidden>
+        <h3>No hay resultados</h3>
+        <p>Cambia la categoría o la búsqueda.</p>
+        <button id="reset" class="btn btn--ghost" type="button">Reset</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>© <span id="year"></span> MAKI. Catálogo visual (sin compras).</p>
+        <button id="top" class="link" type="button">Volver arriba ↑</button>
+      </div>
+    </footer>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="Panel">
+    <div class="drawer__sheet">
+      <div class="drawer__head">
+        <div class="drawer__title">Opciones</div>
+        <button id="closeDrawer" class="icon" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="drawer__body">
+        <div class="block">
+          <div class="block__title">Ordenar</div>
+          <select id="sort">
+            <option value="featured">Destacados</option>
+            <option value="price_asc">Precio (↑)</option>
+            <option value="price_desc">Precio (↓)</option>
+            <option value="rating_desc">Mejor rating</option>
+          </select>
+        </div>
+
+        <div class="block">
+          <div class="block__title">Vista</div>
+          <label class="toggle">
+            <input id="compact" type="checkbox" />
+            <span>Modo compacto</span>
+          </label>
+        </div>
+
+        <div class="block">
+          <div class="block__title">Tip</div>
+          <p class="muted">Edita productos en <b>app.js</b>. Puedes poner imágenes locales en /img.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sheet" id="sheet" aria-label="Detalle del producto">
+    <div class="sheet__inner">
+      <div class="sheet__grab" aria-hidden="true"></div>
+      <button class="sheet__close" id="closeSheet" type="button" aria-label="Cerrar">✕</button>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
